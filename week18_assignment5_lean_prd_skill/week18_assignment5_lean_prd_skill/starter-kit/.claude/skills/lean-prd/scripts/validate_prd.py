@@ -374,20 +374,58 @@ BASE_RULES = [
 #             r.fail(f"[team] 07 §1 '{row[0]}' 투입(FTE)에 숫자 없음")
 #     r.ok("[team] FTE 검사 완료")
 
+def definition_ids(text: str, heading: str, pattern: re.Pattern) -> list[str]:
+    """주석·펜스 코드 밖에서 정의 헤더와 열 구조가 맞는 표의 ID만 추출한다."""
+    text = re.sub(r"<!--.*?-->", "", text, flags=re.S)
+    visible = []
+    fence_char = ""
+    fence_length = 0
+    for line in text.splitlines():
+        fence = re.match(r"^ {0,3}(`{3,}|~{3,})(.*)$", line)
+        if not fence_char:
+            if fence:
+                fence_char = fence[1][0]
+                fence_length = len(fence[1])
+            else:
+                visible.append(line)
+        elif (fence and fence[1][0] == fence_char
+              and len(fence[1]) >= fence_length and not fence[2].strip()):
+            fence_char = ""
+
+    required = ({"ID", "유형", "가설문장", "검증지표"}
+                if heading == "## 3. 가설 목록"
+                else {"ID", "단계", "지표", "목표(MVP)", "검증가설"})
+    ids = []
+    body = section("\n".join(visible), heading)
+    # 표를 개별 블록으로 분리해 보조 표의 첫 열을 정의로 읽지 않는다.
+    for block in re.findall(r"(?:^[ \t]*\|[^\n]*(?:\n|$))+", body, flags=re.M):
+        lines = block.splitlines()
+        if len(lines) < 2:
+            continue
+        headers = [re.sub(r"\s+", "", cell) for cell in lines[0].strip().strip("|").split("|")]
+        separators = [cell.strip() for cell in lines[1].strip().strip("|").split("|")]
+        if (headers[0] != "ID" or not required.issubset(headers)
+                or len(separators) != len(headers)
+                or not all(re.fullmatch(r":?-{2,}:?", cell) for cell in separators)):
+            continue
+        for row in table_rows(block):
+            if len(row) == len(headers) and pattern.fullmatch(row[0]):
+                ids.append(row[0])
+    return ids
+
+
 def rule_unique_ids(prd: Path, r: Report) -> None:
     """정의 표의 첫 열만 검사하여 본문의 반복 참조와 중복 정의를 구분한다."""
     for name, heading, pattern in [
         ("01-problem-and-hypotheses.md", "## 3. 가설 목록", H_ID_RE),
         ("05-metrics.md", "## 2. AARRR 지표", M_ID_RE),
     ]:
-        text = re.sub(r"<!--.*?-->", "", read(prd, name), flags=re.S)
         seen = set()
         duplicates = set()
-        for row in table_rows(section(text, heading)):
-            if row and pattern.fullmatch(row[0]):
-                if row[0] in seen:
-                    duplicates.add(row[0])
-                seen.add(row[0])
+        for identifier in definition_ids(read(prd, name), heading, pattern):
+            if identifier in seen:
+                duplicates.add(identifier)
+            seen.add(identifier)
         if duplicates:
             r.fail(f"[unique_ids] {name}: 중복 정의 {', '.join(sorted(duplicates))}")
         else:
@@ -396,18 +434,16 @@ def rule_unique_ids(prd: Path, r: Report) -> None:
 
 def rule_metric_references(prd: Path, r: Report) -> None:
     """05의 정의 표와 현재 문서의 M# 참조를 대조한다. 주석·과거 로그는 제외한다."""
-    t05 = re.sub(r"<!--.*?-->", "", read(prd, "05-metrics.md"), flags=re.S)
-    defined = {
-        row[0]
-        for row in table_rows(section(t05, "## 2. AARRR 지표"))
-        if row and M_ID_RE.fullmatch(row[0])
-    }
+    defined = set(definition_ids(
+        read(prd, "05-metrics.md"), "## 2. AARRR 지표", M_ID_RE,
+    ))
+    # 한국어 조사는 허용하되 영문 식별자 내부 및 MS#는 제외한다.
+    metric_reference_re = re.compile(r"(?<![A-Za-z0-9_])M[0-9]+(?![A-Za-z0-9_])")
     for name in FILES:
         if name == "11-bml-log.md":
             continue  # 과거 사이클에는 현재 정의에서 제외된 지표가 남을 수 있다.
         text = re.sub(r"<!--.*?-->", "", read(prd, name), flags=re.S)
-        # 기존 M_ID_RE의 단어 경계와 숫자 패턴은 MS# 등 다른 ID를 제외한다.
-        unknown = sorted(set(M_ID_RE.findall(text)) - defined)
+        unknown = sorted(set(metric_reference_re.findall(text)) - defined)
         if unknown:
             r.fail(f"[metric_references] {name}: 정의되지 않은 지표 {', '.join(unknown)}")
         else:
