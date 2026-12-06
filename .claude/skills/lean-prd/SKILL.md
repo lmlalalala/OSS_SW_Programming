@@ -1,5 +1,5 @@
 ---
-#YML Frontmatter 
+#YML Frontmatter
 #스킬의 이름과 용도등의 메타데이터를 정의함
 name: lean-prd
 description: >
