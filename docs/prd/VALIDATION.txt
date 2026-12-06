@@ -5,12 +5,11 @@ Exit code: 0
 STDOUT:
 validate_prd — docs\prd
 
-WARN  [log] 11 검토 메모가 비어 있음 — 제출 전 검토 내역을 남길 것
 ok    [files] 12개 파일 존재
 ok    [header/meta] 검사 완료
 ok    [heading] 검사 완료
 ok    [placeholder] 검사 완료
-ok    [H#] 가설 3개 정의·참조 검사 완료
+ok    [H#] 가설 4개 정의·참조 검사 완료
 ok    [M#] 지표-가설 커버리지 검사 완료
 ok    [MVP] In/Out 검사 완료
 ok    [stack] 기술 스택 표 검사 완료
@@ -31,10 +30,8 @@ ok    [metric_references] 08-tech-stack.md: 미정의 지표 참조 없음
 ok    [metric_references] 09-milestones.md: 미정의 지표 참조 없음
 ok    [metric_references] 10-risks-and-pivot.md: 미정의 지표 참조 없음
 
-결과: FAIL 0 · WARN 1 · ok 24
+결과: FAIL 0 · WARN 0 · ok 24
 => 통과
 
 STDERR:
 (empty)
-
-WARN: Review notes are intentionally empty until a real human review occurs.
