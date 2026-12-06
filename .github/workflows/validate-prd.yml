@@ -1,0 +1,21 @@
+name: Validate Lean PRD
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Validate PRD
+        run: python .claude/skills/lean-prd/scripts/validate_prd.py docs/prd
+      - name: Test custom rules
+        run: python -B -m unittest discover -s .claude/skills/lean-prd/scripts -p test_validate_prd.py -v
