@@ -1,0 +1,37 @@
+Working directory: C:\OSS_SW_Programming
+Command: python .claude/skills/lean-prd/scripts/validate_prd.py experiments/skill-regeneration/prd
+Exit code: 0
+
+STDOUT:
+validate_prd — experiments\skill-regeneration\prd
+
+ok    [files] 12개 파일 존재
+ok    [header/meta] 검사 완료
+ok    [heading] 검사 완료
+ok    [placeholder] 검사 완료
+ok    [H#] 가설 4개 정의·참조 검사 완료
+ok    [M#] 지표-가설 커버리지 검사 완료
+ok    [MVP] In/Out 검사 완료
+ok    [stack] 기술 스택 표 검사 완료
+ok    [milestone] 마일스톤 검사 완료
+ok    [pivot] Pivot 트리거·옵션 검사 완료
+ok    [log] BML 로그 검사 완료
+ok    [unique_ids] 01-problem-and-hypotheses.md: 중복 정의 없음
+ok    [unique_ids] 05-metrics.md: 중복 정의 없음
+ok    [metric_references] 00-overview.md: 미정의 지표 참조 없음
+ok    [metric_references] 01-problem-and-hypotheses.md: 미정의 지표 참조 없음
+ok    [metric_references] 02-target-customer.md: 미정의 지표 참조 없음
+ok    [metric_references] 03-solution-and-mvp.md: 미정의 지표 참조 없음
+ok    [metric_references] 04-requirements.md: 미정의 지표 참조 없음
+ok    [metric_references] 05-metrics.md: 미정의 지표 참조 없음
+ok    [metric_references] 06-experiment-plan.md: 미정의 지표 참조 없음
+ok    [metric_references] 07-team.md: 미정의 지표 참조 없음
+ok    [metric_references] 08-tech-stack.md: 미정의 지표 참조 없음
+ok    [metric_references] 09-milestones.md: 미정의 지표 참조 없음
+ok    [metric_references] 10-risks-and-pivot.md: 미정의 지표 참조 없음
+
+결과: FAIL 0 · WARN 0 · ok 24
+=> 통과
+
+STDERR:
+(empty)
