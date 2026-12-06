@@ -4,7 +4,7 @@
 |---|---|---|---|
 | CareerDocs | 0.3 | 2026-12-07 | 전체 |
 
-2주 기한에는 MS0/E1의 Part C 가상 Cycle 1을 수행했다. 가상 결과 M1 40%는 회색 지대여서 MS0에서 동일 기준으로 변수 축소 후 재시도한다. MS1 이후 진행은 보류다. MS1~MS3은 각 2주 기한 이후 조건부 가상 계획이다. Go/No-Go는 시뮬레이션 분기이며 실제 고객 검증 성공이나 전략 결정이 아니다. 날짜는 2026-12-07 시작 가정이며 실제 시작 시 조정한다.
+2주 기한에는 MS0/E1의 Part C 가상 Cycle 1을 수행했다. 가상 결과 M1 40%는 회색 지대여서 MS0에서 동일 기준으로 변수 축소 후 재시도한다. MS1 이후 진행은 보류다. MS1~MS3은 각 2주 기한 이후 조건부 가상 계획이다. Go/No-Go는 시뮬레이션 분기이며 실제 고객 검증 성공이나 전략 결정이 아니다. MS1~MS3은 각각 이전 마일스톤 통과를 전제로 한다. 날짜는 2026-12-07 시작 가정이며 MS0 재시도가 지연되면 후속 일정도 순연하고 실제 시작 시 조정한다.
 ## 1. 마일스톤 개요
 | ID | 이름 | 기간 | 검증 가설 | 핵심 산출물 | 종료 조건 | No-Go 시 |
 |---|---|---|---|---|---|---|
@@ -46,13 +46,13 @@
 ## 3. GitHub 매핑
 | PRD 요소 | GitHub 계획 |
 |---|---|
-| MS0~MS3 | Milestones, 예정 종료일 각 2026-12-20, 2027-01-03, 2027-01-17, 2027-01-31 |
+| MS0~MS3 | GitHub에 등록됨: [MS0](https://github.com/lmlalalala/OSS_SW_Programming/milestone/4), [MS1](https://github.com/lmlalalala/OSS_SW_Programming/milestone/5), [MS2](https://github.com/lmlalalala/OSS_SW_Programming/milestone/6), [MS3](https://github.com/lmlalalala/OSS_SW_Programming/milestone/7). 2026-12-07 확인 당시 모두 Open, 연결 Issue 0건; 예정 종료일은 각각 2026-12-20, 2027-01-03, 2027-01-17, 2027-01-31. |
 | H# | `hypothesis` Issue |
 | E# | `experiment` Issue, Projects Backlog → Running → Analysis → Shipped/Killed |
 | In 기능 | `mvp` Issue 본문 `Validates: H#` |
 | M# | `scripts/metrics.yml` 정의 예정; 자동 수집·Issue 미구현, 수기 집계 |
 
-이 매핑은 계획이다.
+Milestone 등록 외 Issue·Projects 매핑은 계획이다. GitHub의 예정일은 조건부 계획이며, MS0 재시도가 지연되면 후속 날짜를 순연해야 한다. Open은 실험 완료를 뜻하지 않는다.
 ## 4. 일정
 ```mermaid
 gantt
@@ -60,7 +60,7 @@ gantt
   dateFormat YYYY-MM-DD
   section 2주 기한
   MS0 :m0, 2026-12-07, 14d
-  section 기한 이후
+  section 이전 단계 통과 후 조건부 일정 (지연 시 순연)
   MS1 :m1, after m0, 14d
   MS2 :m2, after m1, 14d
   MS3 :m3, after m2, 14d
