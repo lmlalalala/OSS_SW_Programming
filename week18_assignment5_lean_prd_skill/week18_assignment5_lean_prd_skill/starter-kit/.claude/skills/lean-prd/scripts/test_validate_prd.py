@@ -155,6 +155,71 @@ class ValidatePrdNewRulesTests(unittest.TestCase):
         self.append("11-bml-log.md", "## Cycle 1 — 테스트 이력\n- Measure: M99 / 과거 지표")
         self.assert_cli_passes(self.run_validator())
 
+    def add_metric_section_notes(self, notes):
+        """Insert notes after the real definition table, within the same section."""
+        name = "05-metrics.md"
+        text = (self.prd / name).read_text(encoding="utf-8")
+        next_heading = "## 3. Actionable vs Vanity"
+        self.assertEqual(text.count(next_heading), 1)
+        self.write(name, text.replace(next_heading, notes + "\n\n" + next_heading, 1))
+
+    def test_10_auxiliary_table_reference_is_not_duplicate_definition(self):
+        self.add_metric_section_notes(
+            "### 지표 참조 메모\n\n"
+            "| 참조 지표 | 설명 |\n|---|---|\n| M1 | 기존 지표 재참조 |"
+        )
+        self.assert_cli_passes(self.run_validator())
+
+    def test_11_auxiliary_table_does_not_define_unknown_metric(self):
+        self.add_metric_section_notes(
+            "### 지표 참조 메모\n\n"
+            "| 참조 지표 | 설명 |\n|---|---|\n| M99 | 정의되지 않은 지표 참조 |"
+        )
+        # A separate consumer ensures M99 cannot be accepted as a definition
+        # merely because it appears in the auxiliary table's first column.
+        self.append("03-solution-and-mvp.md", "추가 성공 기준: M99 ≥ 40%")
+        result = self.run_validator()
+        self.assert_cli_rejects_id(result, "M99")
+        self.assertTrue(any(
+            line.startswith("FAIL ") and "03-solution-and-mvp.md" in line
+            and re.search(r"\bM99\b", line)
+            for line in result.stdout.splitlines()
+        ), result.stdout)
+
+    def test_12_unknown_metric_with_object_particle_fails(self):
+        self.append("03-solution-and-mvp.md", "M99를 성공 판단에 사용한다.")
+        self.assert_cli_rejects_id(self.run_validator(), "M99")
+
+    def test_13_unknown_metric_with_possessive_particle_fails(self):
+        self.append("03-solution-and-mvp.md", "M99의 목표치를 인용한다.")
+        self.assert_cli_rejects_id(self.run_validator(), "M99")
+
+    def test_14_other_namespaces_and_english_identifiers_pass(self):
+        self.append(
+            "03-solution-and-mvp.md",
+            "식별자 예시: MS99, AM99, M99suffix, prefixM99suffix, "
+            "metric_M99, M99_value, _M99. 모두 독립된 지표 ID가 아니다.",
+        )
+        self.assert_cli_passes(self.run_validator())
+
+    def test_15_html_comment_example_table_is_not_definition(self):
+        self.add_metric_section_notes(
+            "<!--\n### 예시 표\n\n"
+            "| ID | 단계 | 지표 | 정의 (계산식) | 기준값 | 목표 (MVP) | 목표 근거 | 검증 가설 |\n"
+            "|---|---|---|---|---|---|---|---|\n"
+            + self.metric_rows[0] + "\n-->"
+        )
+        self.assert_cli_passes(self.run_validator())
+
+    def test_16_fenced_code_example_table_is_not_definition(self):
+        self.add_metric_section_notes(
+            "### 예시 표\n\n```markdown\n"
+            "| ID | 단계 | 지표 | 정의 (계산식) | 기준값 | 목표 (MVP) | 목표 근거 | 검증 가설 |\n"
+            "|---|---|---|---|---|---|---|---|\n"
+            + self.metric_rows[0] + "\n```"
+        )
+        self.assert_cli_passes(self.run_validator())
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
