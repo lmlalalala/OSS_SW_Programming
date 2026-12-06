@@ -20,3 +20,9 @@
 - 실제 사용자 요청: “개선된 lean-prd Skill의 cycle 모드를 실제 호출하고 관련 PRD 섹션과 11-bml-log.md를 갱신한다.” 이 대화에서 `.agents` 스킬의 cycle 절차와 `references/bml-cycle.md`를 읽어 적용했다.
 - 가상 E1 4/10명(40%)은 사전 회색 지대. 스킬의 사용자 확인 규칙에 따라 가상 Persevere·변수 축소 재시도를 질문했고 사용자가 “동의 — 가상 Persevere 기록”으로 응답했다. 실제 시장 판단이 아니다.
 - cycle 전 단위 테스트는 제한된 임시 디렉터리 권한으로 실패했으며 권한 승인 후 재실행해 16개 통과했다. 최종 PRD 검증은 `docs/prd/VALIDATION.txt` 참조.
+
+## 추가 독립 재생성 — 2026-12-07
+
+이전 파생 재작성의 한계를 해소하기 위해 새 빈 Git 저장소에 개선된 실행용 Skill만 복사하고, 최초 아이디어와 당시 답변만 입력한 `codex exec --ephemeral --json --sandbox workspace-write` 새 세션을 실행했다. 기존 PRD를 읽거나 복사하지 말라고 명시했으며 실행 로그의 명령에서 개선 `SKILL.md` 직접 읽기, 스킬 참조·템플릿 접근, 새 `docs/prd` 생성과 검증을 확인했다. 사용자 검토 이후의 변경과 Cycle 1 결과는 입력하지 않았다. CLI 호출은 Claude Code가 아닌 Codex다. 운영체제 수준의 완전한 읽기 격리는 아니다.
+
+독립 산출물은 [experiments/independent-skill-run/prd](../experiments/independent-skill-run/prd/00-overview.md), 실제 입력·전체 이벤트 로그·상세 비교는 [COMPARISON.md](../experiments/independent-skill-run/COMPARISON.md)에 보존했다. 독립 실행 검증 FAIL 0/WARN 1/종료 0; WARN은 미작성된 실제 인간 검토 메모다. 최초 D7 144~168시간 재확인과 달리 새 05는 최초 확인 후 24시간 이상~14일 미만 자발적 재확인을 정하고 시험 준비 주기의 불규칙성을 미검증 가정으로 명시했다. 계획 반영 인정·제외 기준도 구체화했다. 첫 요청은 문답을 거쳐 답변을 받았고 이번 입력은 같은 정보를 한 번에 제공했다는 차이와 모델 비결정성 때문에 Skill 개선의 단독 효과로 단정할 수 없다. 제출용 PRD와 Cycle 1은 변경하지 않았다.

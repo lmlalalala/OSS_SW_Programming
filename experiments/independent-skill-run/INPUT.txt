@@ -1,0 +1,8 @@
+[$lean-prd](C:\OSS_SW_Programming\week18_assignment5_lean_prd_skill\week18_assignment5_lean_prd_skill\independent_verified\.agents\skills\lean-prd\SKILL.md) $lean-prd 취업 준비생을 위한 자격증 및 시험 일정 관리 웹서비스 CareerDocs를 만들고 싶어.
+
+앞서 묻는 질문에 대한 최초 답변:
+- 첫 사용자 10명: IT업계 취업준비생, 주변 사람과 학교 커뮤니티에서 모집.
+- 문제 및 현재 방법: 자격증 사이트를 하나하나 이용하고 일정을 캘린더에 수기로 입력하기 번거롭고 잘못 적어 시간 착오가 생길 수 있다. 합격서 발급도 일일이 찾아봐야 해서 귀찮다.
+- 1명, 주당 약 10시간, 유료 AI 사용 정도의 예산(금액 미정), 희망 기간 2주 정도, 컴퓨터공학 재학생이 구현할 수 있는 난이도, 웹서비스.
+
+스킬을 실제 적용하기 위해 먼저 이 작업공간의 `.agents/skills/lean-prd/SKILL.md` 전체를 명시적으로 읽고 지침을 따르세요. 이 독립 작업 디렉터리의 docs/prd에 generate 모드로 12개 문서를 새로 작성하고 검증해 주세요. 이 디렉터리 외부에 있는 기존 CareerDocs PRD, 기존 대화, 비교 결과, git 기록이나 실험 산출물은 읽거나 복사하지 마세요. 사용자 입력 외의 가정은 분명히 표시하고, 실행한 명령 및 검증 결과만 기록하세요. 결과는 이 디렉터리 내부에만 저장하세요. PowerShell에서 파이프로 Python에 한글을 보낼 때는 UTF-8 인코딩을 설정하세요.
