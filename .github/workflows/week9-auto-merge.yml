@@ -24,7 +24,7 @@ jobs:
 
       - name: Enable auto-merge for patch updates
         if: |
-          steps.metadata.outputs.package-ecosystem == 'npm' &&
+          (steps.metadata.outputs.package-ecosystem == 'npm' || steps.metadata.outputs.package-ecosystem == 'npm_and_yarn') &&
           steps.metadata.outputs.directory == '/week9' &&
           steps.metadata.outputs.update-type == 'version-update:semver-patch'
         run: gh pr merge --auto --merge "$PR_URL"
