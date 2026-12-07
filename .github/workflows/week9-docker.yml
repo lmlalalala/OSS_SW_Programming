@@ -20,7 +20,7 @@ permissions:
   packages: write
 
 env:
-  IMAGE_NAME: ghcr.io/lmlalalala/oss-utils
+  IMAGE_NAME: ghcr.io/lmlalalala/oss-utils-docker
 
 jobs:
   docker:
