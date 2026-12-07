@@ -41,3 +41,5 @@ cd OSS_SW_Programming
 저장소 소유자가 작성한 코드 및 문서는 [MIT License](LICENSE)를 적용합니다.
 `강의자료/`의 PDF 등 제3자 자료는 이 MIT 적용 대상에서 제외하며, 원저작자의 권리와 별도 이용 조건을 따릅니다.
 외부 코드·이미지·문서를 추가할 때는 출처 및 원래 라이선스를 유지해야 합니다.
+
+- [9주차 GitHub Packages 및 의존성 보안 자동화](WEEK9_PACKAGES_AND_SECURITY.md)
