@@ -1,0 +1,36 @@
+from flask import Flask, jsonify, request
+from feature_flags import get_feature_flags
+
+app = Flask(__name__)
+
+USERS = {
+    "user01": "user",
+    "user02": "user",
+    "admin01": "admin",
+}
+
+
+@app.route("/")
+def home():
+    return jsonify(message="Week 11 Feature Flags")
+
+
+@app.route("/health")
+def health():
+    return jsonify(status="healthy"), 200
+
+
+@app.route("/api/features")
+def features():
+    user_id = request.args.get("user_id", "user01")
+
+    if user_id not in USERS:
+        return jsonify(error="Unknown user"), 404
+
+    role = USERS[user_id]
+
+    return jsonify(
+        user_id=user_id,
+        role=role,
+        features=get_feature_flags(user_id, role)
+    )
