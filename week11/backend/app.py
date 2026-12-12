@@ -19,6 +19,9 @@ def home():
 
 @app.route("/health")
 def health():
+    if request.args.get("simulate_failure") == "true":
+        return jsonify(status="unhealthy"), 503
+
     return jsonify(status="healthy"), 200
 
 
