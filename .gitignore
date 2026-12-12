@@ -12,3 +12,6 @@ Thumbs.db
 # Python cache
 __pycache__/
 *.pyc
+
+# Windows folder settings
+desktop.ini
