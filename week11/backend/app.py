@@ -71,3 +71,32 @@ def events():
     record = track_event(user_id, event)
 
     return jsonify(record), 201
+
+
+@app.route("/demo")
+def demo():
+    from flask import send_from_directory
+    from pathlib import Path
+
+    frontend = Path(__file__).resolve().parent.parent / "frontend"
+
+    return send_from_directory(frontend, "index.html")
+
+
+@app.route("/api/rollout")
+def rollout_results():
+    import json
+    from pathlib import Path
+
+    log_file = (
+        Path(__file__).resolve().parent.parent
+        / "logs"
+        / "rollout-results.json"
+    )
+
+    if not log_file.exists():
+        return jsonify(error="Rollout log not found"), 404
+
+    return jsonify(
+        json.loads(log_file.read_text(encoding="utf-8"))
+    )
