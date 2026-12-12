@@ -15,6 +15,8 @@ OSS 기반 SW 프로그래밍 수업에서 수행한 주차별 과제를 정리�
 | 7주차 | GitHub Actions 기반 CI/CD 실습 | [WEEK7_CI_CD.md](WEEK7_CI_CD.md) |
 | 8주차 | 워크플로우 실행 최적화 (재사용·캐싱·조건부 배포) | [WEEK8_WORKFLOW_OPTIMIZATION.md](WEEK8_WORKFLOW_OPTIMIZATION.md) |
 | 기타 과제 | BML 기반 Lean PRD Skill 구축 | [LEAN_PRD_SKILL_ASSIGNMENT.md](LEAN_PRD_SKILL_ASSIGNMENT.md) |
+| 9주차 | GitHub Packages 및 의존성 보안 자동화 | [WEEK9_PACKAGES_AND_SECURITY.md](WEEK9_PACKAGES_AND_SECURITY.md) |
+| 10주차 | 멀티 플랫폼 배포 자동화 | [WEEK10_MULTI_PLATFORM_DEPLOYMENT.md](WEEK10_MULTI_PLATFORM_DEPLOYMENT.md) |
 
 ## Repository
 
@@ -41,5 +43,3 @@ cd OSS_SW_Programming
 저장소 소유자가 작성한 코드 및 문서는 [MIT License](LICENSE)를 적용합니다.
 `강의자료/`의 PDF 등 제3자 자료는 이 MIT 적용 대상에서 제외하며, 원저작자의 권리와 별도 이용 조건을 따릅니다.
 외부 코드·이미지·문서를 추가할 때는 출처 및 원래 라이선스를 유지해야 합니다.
-
-- [9주차 GitHub Packages 및 의존성 보안 자동화](WEEK9_PACKAGES_AND_SECURITY.md)
