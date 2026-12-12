@@ -1,5 +1,6 @@
 from flask import Flask, jsonify, request
 from feature_flags import get_feature_flags
+from ab_test import assign_variant, EXPERIMENT_ID
 
 app = Flask(__name__)
 
@@ -33,4 +34,18 @@ def features():
         user_id=user_id,
         role=role,
         features=get_feature_flags(user_id, role)
+    )
+
+
+@app.route("/api/experiment")
+def experiment():
+    user_id = request.args.get("user_id", "user01")
+
+    if user_id not in USERS:
+        return jsonify(error="Unknown user"), 404
+
+    return jsonify(
+        experiment_id=EXPERIMENT_ID,
+        user_id=user_id,
+        variant=assign_variant(user_id)
     )
