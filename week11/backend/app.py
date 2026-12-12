@@ -1,6 +1,7 @@
 from flask import Flask, jsonify, request
 from feature_flags import get_feature_flags
 from ab_test import assign_variant, EXPERIMENT_ID
+from event_tracker import track_event
 
 app = Flask(__name__)
 
@@ -49,3 +50,21 @@ def experiment():
         user_id=user_id,
         variant=assign_variant(user_id)
     )
+
+
+@app.route("/api/events", methods=["POST"])
+def events():
+    data = request.get_json(silent=True) or {}
+
+    user_id = data.get("user_id")
+    event = data.get("event")
+
+    if user_id not in USERS:
+        return jsonify(error="Unknown user"), 400
+
+    if event not in ("impression", "click"):
+        return jsonify(error="Invalid event"), 400
+
+    record = track_event(user_id, event)
+
+    return jsonify(record), 201
