@@ -1,0 +1,149 @@
+[
+  {
+    "timestamp": "2026-12-12T14:21:22.565102+00:00",
+    "experiment_id": "button_design_v1",
+    "user_id": "user01",
+    "variant": "A",
+    "event": "impression"
+  },
+  {
+    "timestamp": "2026-12-12T14:21:28.064029+00:00",
+    "experiment_id": "button_design_v1",
+    "user_id": "user01",
+    "variant": "A",
+    "event": "click"
+  },
+  {
+    "timestamp": "2026-12-12T14:21:32.086635+00:00",
+    "experiment_id": "button_design_v1",
+    "user_id": "user02",
+    "variant": "B",
+    "event": "impression"
+  },
+  {
+    "timestamp": "2026-12-12T14:21:35.600088+00:00",
+    "experiment_id": "button_design_v1",
+    "user_id": "user02",
+    "variant": "B",
+    "event": "click"
+  },
+  {
+    "timestamp": "2026-12-12T14:27:33.518179+00:00",
+    "experiment_id": "button_design_v1",
+    "user_id": "user01",
+    "variant": "A",
+    "event": "impression"
+  },
+  {
+    "timestamp": "2026-12-12T14:27:40.047094+00:00",
+    "experiment_id": "button_design_v1",
+    "user_id": "user02",
+    "variant": "B",
+    "event": "impression"
+  },
+  {
+    "timestamp": "2026-12-12T14:27:43.581547+00:00",
+    "experiment_id": "button_design_v1",
+    "user_id": "admin01",
+    "variant": "B",
+    "event": "impression"
+  },
+  {
+    "timestamp": "2026-12-12T14:27:53.761202+00:00",
+    "experiment_id": "button_design_v1",
+    "user_id": "admin01",
+    "variant": "B",
+    "event": "click"
+  },
+  {
+    "timestamp": "2026-12-12T14:27:55.838397+00:00",
+    "experiment_id": "button_design_v1",
+    "user_id": "user02",
+    "variant": "B",
+    "event": "impression"
+  },
+  {
+    "timestamp": "2026-12-12T14:27:58.201147+00:00",
+    "experiment_id": "button_design_v1",
+    "user_id": "user02",
+    "variant": "B",
+    "event": "click"
+  },
+  {
+    "timestamp": "2026-12-12T14:28:00.151300+00:00",
+    "experiment_id": "button_design_v1",
+    "user_id": "user02",
+    "variant": "B",
+    "event": "click"
+  },
+  {
+    "timestamp": "2026-12-12T14:28:00.327905+00:00",
+    "experiment_id": "button_design_v1",
+    "user_id": "user02",
+    "variant": "B",
+    "event": "click"
+  },
+  {
+    "timestamp": "2026-12-12T14:28:00.498054+00:00",
+    "experiment_id": "button_design_v1",
+    "user_id": "user02",
+    "variant": "B",
+    "event": "click"
+  },
+  {
+    "timestamp": "2026-12-12T14:28:00.630109+00:00",
+    "experiment_id": "button_design_v1",
+    "user_id": "user02",
+    "variant": "B",
+    "event": "click"
+  },
+  {
+    "timestamp": "2026-12-12T14:28:00.859068+00:00",
+    "experiment_id": "button_design_v1",
+    "user_id": "user02",
+    "variant": "B",
+    "event": "click"
+  },
+  {
+    "timestamp": "2026-12-12T14:28:03.866276+00:00",
+    "experiment_id": "button_design_v1",
+    "user_id": "user01",
+    "variant": "A",
+    "event": "impression"
+  },
+  {
+    "timestamp": "2026-12-12T14:28:04.793045+00:00",
+    "experiment_id": "button_design_v1",
+    "user_id": "user01",
+    "variant": "A",
+    "event": "click"
+  },
+  {
+    "timestamp": "2026-12-12T14:28:36.139149+00:00",
+    "experiment_id": "button_design_v1",
+    "user_id": "user02",
+    "variant": "B",
+    "event": "impression"
+  },
+  {
+    "timestamp": "2026-12-12T14:28:45.529387+00:00",
+    "experiment_id": "button_design_v1",
+    "user_id": "user01",
+    "variant": "A",
+    "event": "impression"
+  },
+  {
+    "timestamp": "2026-12-12T14:28:55.743969+00:00",
+    "experiment_id": "button_design_v1",
+    "user_id": "admin01",
+    "variant": "B",
+    "event": "impression"
+  },
+  {
+    "timestamp": "2026-12-12T14:28:57.590910+00:00",
+    "experiment_id": "button_design_v1",
+    "user_id": "admin01",
+    "variant": "B",
+    "event": "click"
+  }
+]

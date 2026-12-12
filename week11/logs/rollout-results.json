@@ -1,0 +1,73 @@
+{
+  "total_simulated_users": 10000,
+  "normal_rollout": {
+    "stages": [
+      {
+        "timestamp": "2026-12-12T14:25:16.717307+00:00",
+        "percentage": 1,
+        "canary_users": 80,
+        "stable_users": 9920,
+        "health": "healthy",
+        "action": "continue"
+      },
+      {
+        "timestamp": "2026-12-12T14:25:16.748331+00:00",
+        "percentage": 10,
+        "canary_users": 970,
+        "stable_users": 9030,
+        "health": "healthy",
+        "action": "continue"
+      },
+      {
+        "timestamp": "2026-12-12T14:25:16.779866+00:00",
+        "percentage": 50,
+        "canary_users": 5095,
+        "stable_users": 4905,
+        "health": "healthy",
+        "action": "continue"
+      },
+      {
+        "timestamp": "2026-12-12T14:25:16.810145+00:00",
+        "percentage": 100,
+        "canary_users": 10000,
+        "stable_users": 0,
+        "health": "healthy",
+        "action": "continue"
+      }
+    ],
+    "final_percentage": 100,
+    "final_canary_users": 10000
+  },
+  "failure_rollout": {
+    "stages": [
+      {
+        "timestamp": "2026-12-12T14:25:16.855703+00:00",
+        "percentage": 1,
+        "canary_users": 80,
+        "stable_users": 9920,
+        "health": "healthy",
+        "action": "continue"
+      },
+      {
+        "timestamp": "2026-12-12T14:25:16.885202+00:00",
+        "percentage": 10,
+        "canary_users": 970,
+        "stable_users": 9030,
+        "health": "healthy",
+        "action": "continue"
+      },
+      {
+        "timestamp": "2026-12-12T14:25:16.916769+00:00",
+        "percentage": 50,
+        "canary_users": 5095,
+        "stable_users": 4905,
+        "health": "unhealthy",
+        "action": "rollback",
+        "rollback_to": 10,
+        "restored_canary_users": 970
+      }
+    ],
+    "final_percentage": 10,
+    "final_canary_users": 970
+  }
+}

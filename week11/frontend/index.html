@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>Week 11 - Feature Flags</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+
+        body.new-ui {
+            background: #eaf2ff;
+        }
+
+        section {
+            background: white;
+            padding: 20px;
+            margin: 16px 0;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+        button {
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .on { color: green; }
+        .off { color: #888; }
+        .variant-a { background: #2563eb; }
+        .variant-b { background: #16a34a; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <h1>OSS SW Programming - Week 11</h1>
+    <p>Feature Flags and Progressive Delivery</p>
+
+    <section>
+        <h2>User Selection</h2>
+
+        <select id="user">
+            <option value="user01">General User</option>
+            <option value="user02">Beta User</option>
+            <option value="admin01">Administrator</option>
+        </select>
+    </section>
+
+    <section>
+        <h2>Feature Flags</h2>
+        <div id="flags"></div>
+
+        <p id="new-ui" hidden>New UI is enabled.</p>
+        <p id="beta" hidden>Welcome to the beta feature!</p>
+        <p id="admin" hidden>Administrator Dashboard</p>
+    </section>
+
+    <section>
+        <h2>A/B Test</h2>
+        <p id="variant"></p>
+
+        <button id="experiment-button">
+            Try Feature
+        </button>
+
+        <p id="event-result"></p>
+    </section>
+
+    <section>
+        <h2>Canary Rollout</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Stage</th>
+                    <th>Canary Users</th>
+                    <th>Health</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="rollout"></tbody>
+        </table>
+
+        <p id="rollback"></p>
+    </section>
+
+    <script>
+        const user = document.getElementById("user");
+        const button = document.getElementById("experiment-button");
+        let activeUser = null;
+        let requestId = 0;
+
+        async function trackEvent(event, userId) {
+            const response = await fetch("/api/events", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    user_id: userId,
+                    event: event
+                })
+            });
+
+            if (!response.ok) {
+                throw new Error("Event tracking failed");
+            }
+
+            document.getElementById("event-result").textContent =
+                userId + ": " + event + " recorded";
+        }
+
+        async function loadUser() {
+            const currentRequest = ++requestId;
+            const userId = user.value;
+            activeUser = null;
+            button.disabled = true;
+
+            const [featureResponse, experimentResponse] =
+                await Promise.all([
+                    fetch("/api/features?user_id=" + userId),
+                    fetch("/api/experiment?user_id=" + userId)
+                ]);
+
+            if (!featureResponse.ok || !experimentResponse.ok) {
+                throw new Error("User data loading failed");
+            }
+
+            const featureData = await featureResponse.json();
+            const experiment = await experimentResponse.json();
+
+            if (currentRequest !== requestId) return;
+
+            const flags = featureData.features;
+
+            document.getElementById("flags").innerHTML =
+                Object.entries(flags).map(([name, enabled]) =>
+                    `<p>${name}: <strong class="${enabled ? 'on' : 'off'}">
+                    ${enabled ? 'ON' : 'OFF'}</strong></p>`
+                ).join("");
+
+            document.body.classList.toggle("new-ui", flags.NEW_UI);
+
+            document.getElementById("new-ui").hidden =
+                !flags.NEW_UI;
+
+            document.getElementById("beta").hidden =
+                !flags.BETA_FEATURE;
+
+            document.getElementById("admin").hidden =
+                !flags.ADMIN_DASHBOARD;
+
+            document.getElementById("variant").textContent =
+                "Assigned Variant: " + experiment.variant;
+
+            button.className =
+                experiment.variant === "A" ? "variant-a" : "variant-b";
+
+            await trackEvent("impression", userId);
+
+            if (currentRequest !== requestId) return;
+
+            activeUser = userId;
+            button.disabled = false;
+        }
+
+        async function loadRollout() {
+            const response = await fetch("/api/rollout");
+
+            if (!response.ok) {
+                throw new Error("Rollout log loading failed");
+            }
+
+            const data = await response.json();
+
+            document.getElementById("rollout").innerHTML =
+                data.normal_rollout.stages.map(stage => `
+                    <tr>
+                        <td>${stage.percentage}%</td>
+                        <td>${stage.canary_users}</td>
+                        <td>${stage.health}</td>
+                        <td>${stage.action}</td>
+                    </tr>
+                `).join("");
+
+            document.getElementById("rollback").textContent =
+                "Failure scenario: final rollout "
+                + data.failure_rollout.final_percentage
+                + "%, restored canary users: "
+                + data.failure_rollout.final_canary_users;
+        }
+
+        function showError(error) {
+            document.getElementById("event-result").textContent =
+                error.message;
+        }
+
+        user.addEventListener("change", () => {
+            loadUser().catch(showError);
+        });
+
+        button.addEventListener("click", () => {
+            if (activeUser) {
+                trackEvent("click", activeUser).catch(showError);
+            }
+        });
+
+        loadUser().catch(showError);
+        loadRollout().catch(showError);
+    </script>
+</body>
+</html>

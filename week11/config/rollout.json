@@ -1,0 +1,10 @@
+{
+  "stable_version": "v1.0.0",
+  "canary_version": "v1.1.0",
+  "stages": [1, 10, 50, 100],
+  "health_check": {
+    "enabled": true,
+    "url": "http://127.0.0.1:5011/health",
+    "rollback_on_failure": true
+  }
+}
