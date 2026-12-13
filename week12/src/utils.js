@@ -10,4 +10,16 @@ function divide(a, b) {
   return a / b;
 }
 
-module.exports = { add, divide };
+function isValidEmail(email) {
+  if (typeof email !== 'string') {
+    return false;
+  }
+
+  if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return true;
+  }
+
+  return false;
+}
+
+module.exports = { add, divide, isValidEmail };
