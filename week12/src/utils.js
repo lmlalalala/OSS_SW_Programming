@@ -31,3 +31,17 @@ function calculateAverage(numbers) {
 }
 
 module.exports.calculateAverage = calculateAverage;
+
+function removeDuplicates(items) {
+  const result = [];
+
+  for (const item of items) {
+    if (!result.includes(item)) {
+      result.push(item);
+    }
+  }
+
+  return result;
+}
+
+module.exports.removeDuplicates = removeDuplicates;
