@@ -1,4 +1,4 @@
-const { add, divide, isValidEmail, calculateAverage } = require('../src/utils');
+const { add, divide, isValidEmail, calculateAverage, removeDuplicates } = require('../src/utils');
 
 describe('add', () => {
   test.each([
@@ -53,5 +53,23 @@ describe('calculateAverage', () => {
 
   test('calculates a decimal average', () => {
     expect(calculateAverage([1, 2])).toBe(1.5);
+  });
+});
+
+describe('removeDuplicates', () => {
+  test('removes duplicate numbers', () => {
+    expect(removeDuplicates([1, 1, 2, 3, 3])).toEqual([1, 2, 3]);
+  });
+
+  test('keeps unique values', () => {
+    expect(removeDuplicates([1, 2, 3])).toEqual([1, 2, 3]);
+  });
+
+  test('handles an empty array', () => {
+    expect(removeDuplicates([])).toEqual([]);
+  });
+
+  test('removes duplicate strings', () => {
+    expect(removeDuplicates(['a', 'b', 'a'])).toEqual(['a', 'b']);
   });
 });
