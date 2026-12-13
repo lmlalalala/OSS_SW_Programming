@@ -15,3 +15,9 @@ __pycache__/
 
 # Windows folder settings
 desktop.ini
+
+# Week12 testing
+week12/node_modules/
+week12/coverage/
+week12/test-results/
+week12/playwright-report/
