@@ -18,8 +18,6 @@ function isValidEmail(email) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 }
 
-module.exports = { add, divide, isValidEmail };
-
 function calculateAverage(numbers) {
   if (numbers.length === 0) {
     return 0;
@@ -30,18 +28,14 @@ function calculateAverage(numbers) {
   return sum / numbers.length;
 }
 
-module.exports.calculateAverage = calculateAverage;
-
 function removeDuplicates(items) {
-  const result = [];
-
-  for (const item of items) {
-    if (!result.includes(item)) {
-      result.push(item);
-    }
-  }
-
-  return result;
+  return [...new Set(items)];
 }
 
-module.exports.removeDuplicates = removeDuplicates;
+module.exports = {
+  add,
+  divide,
+  isValidEmail,
+  calculateAverage,
+  removeDuplicates
+};
