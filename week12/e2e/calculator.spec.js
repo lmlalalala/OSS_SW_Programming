@@ -8,5 +8,5 @@ test('user can calculate the sum of two numbers', async ({ page }) => {
 
   await page.locator('#calculate').click();
 
-  await expect(page.locator('#result')).toHaveText('30');
+  await expect(page.locator('#result')).toHaveText('999');
 });
