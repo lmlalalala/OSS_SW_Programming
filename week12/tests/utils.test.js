@@ -1,4 +1,4 @@
-const { add, divide, isValidEmail } = require('../src/utils');
+const { add, divide, isValidEmail, calculateAverage } = require('../src/utils');
 
 describe('add', () => {
   test.each([
@@ -35,5 +35,23 @@ describe('isValidEmail', () => {
     ['user @example.com', false]
   ])('validates email %s as %s', (email, expected) => {
     expect(isValidEmail(email)).toBe(expected);
+  });
+});
+
+describe('calculateAverage', () => {
+  test('calculates the average of numbers', () => {
+    expect(calculateAverage([10, 20, 30])).toBe(20);
+  });
+
+  test('calculates the average of one number', () => {
+    expect(calculateAverage([5])).toBe(5);
+  });
+
+  test('returns zero for an empty array', () => {
+    expect(calculateAverage([])).toBe(0);
+  });
+
+  test('calculates a decimal average', () => {
+    expect(calculateAverage([1, 2])).toBe(1.5);
   });
 });
