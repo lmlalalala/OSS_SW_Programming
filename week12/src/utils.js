@@ -15,11 +15,7 @@ function isValidEmail(email) {
     return false;
   }
 
-  if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    return true;
-  }
-
-  return false;
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 }
 
 module.exports = { add, divide, isValidEmail };
