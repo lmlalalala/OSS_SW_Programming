@@ -18,6 +18,7 @@ OSS 기반 SW 프로그래밍 수업에서 수행한 주차별 과제를 정리�
 | 9주차 | GitHub Packages 및 의존성 보안 자동화 | [WEEK9_PACKAGES_AND_SECURITY.md](WEEK9_PACKAGES_AND_SECURITY.md) |
 | 10주차 | 멀티 플랫폼 배포 자동화 | [WEEK10_MULTI_PLATFORM_DEPLOYMENT.md](WEEK10_MULTI_PLATFORM_DEPLOYMENT.md) |
 | 11주차 | Feature Flags 및 점진적 배포 | [WEEK11_FEATURE_FLAGS_AND_PROGRESSIVE_DELIVERY.md](WEEK11_FEATURE_FLAGS_AND_PROGRESSIVE_DELIVERY.md) |
+| 12주차 | Shift-Left 테스트 자동화 | [보고서 보기](WEEK12_SHIFT_LEFT_TESTING.md) |
 
 ## Repository
 
