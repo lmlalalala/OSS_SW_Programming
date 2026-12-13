@@ -19,3 +19,19 @@ function isValidEmail(email) {
 }
 
 module.exports = { add, divide, isValidEmail };
+
+function calculateAverage(numbers) {
+  if (numbers.length === 0) {
+    return 0;
+  }
+
+  let sum = 0;
+
+  for (const number of numbers) {
+    sum += number;
+  }
+
+  return sum / numbers.length;
+}
+
+module.exports.calculateAverage = calculateAverage;
