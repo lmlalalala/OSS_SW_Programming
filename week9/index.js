@@ -1,11 +1,11 @@
-const _ = require('lodash');
+const { camelCase, uniq } = require('lodash');
 
 function toCamelCase(text) {
-    return _.camelCase(text);
+    return camelCase(text);
 }
 
 function removeDuplicates(items) {
-    return _.uniq(items);
+    return uniq(items);
 }
 
 module.exports = {

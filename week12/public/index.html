@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>Week12 Calculator</title>
+</head>
+<body>
+  <h1>덧셈 계산기</h1>
+
+  <label for="first">첫 번째 숫자</label>
+  <input id="first" type="number">
+
+  <label for="second">두 번째 숫자</label>
+  <input id="second" type="number">
+
+  <button id="calculate">계산</button>
+
+  <p>결과: <span id="result"></span></p>
+
+  <script>
+    document.getElementById('calculate').onclick = async () => {
+      const a = document.getElementById('first').value;
+      const b = document.getElementById('second').value;
+
+      const response = await fetch(`/api/add?a=${a}&b=${b}`);
+      const data = await response.json();
+
+      document.getElementById('result').textContent = data.result;
+    };
+  </script>
+</body>
+</html>
