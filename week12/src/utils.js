@@ -25,11 +25,7 @@ function calculateAverage(numbers) {
     return 0;
   }
 
-  let sum = 0;
-
-  for (const number of numbers) {
-    sum += number;
-  }
+  const sum = numbers.reduce((total, number) => total + number, 0);
 
   return sum / numbers.length;
 }
