@@ -1,4 +1,4 @@
-const { add, divide } = require('../src/utils');
+const { add, divide, isValidEmail } = require('../src/utils');
 
 describe('add', () => {
   test.each([
@@ -21,5 +21,19 @@ describe('divide', () => {
 
   test('throws an error when dividing by zero', () => {
     expect(() => divide(10, 0)).toThrow('Cannot divide by zero');
+  });
+});
+
+describe('isValidEmail', () => {
+  test.each([
+    ['user@example.com', true],
+    ['user.name@example.com', true],
+    ['userexample.com', false],
+    ['user@', false],
+    ['', false],
+    [null, false],
+    ['user @example.com', false]
+  ])('validates email %s as %s', (email, expected) => {
+    expect(isValidEmail(email)).toBe(expected);
   });
 });
