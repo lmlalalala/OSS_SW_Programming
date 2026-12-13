@@ -1,0 +1,77 @@
+name: Week 13 Lean Startup Experiment
+
+on:
+  push:
+    paths:
+      - 'week13/**'
+      - '.github/workflows/week13-experiment.yml'
+
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'week13/**'
+      - '.github/workflows/week13-experiment.yml'
+
+  schedule:
+    - cron: '0 0 * * 1'
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  experiment:
+    name: Experiment and Weekly Reporting
+    runs-on: ubuntu-latest
+
+    env:
+      IMPROVED_CTA: 'true'
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install -r week13/backend/requirements.txt
+
+      - name: Generate synthetic experiment data
+        run: |
+          python week13/scripts/simulate_experiment.py
+
+      - name: Run automated tests
+        run: |
+          python -m unittest discover -s week13/tests -v
+
+      - name: Analyze experiment metrics
+        run: |
+          python week13/scripts/analyze_metrics.py
+
+      - name: Publish experiment summary
+        run: |
+          echo "# Week 13 Lean Startup Experiment" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          cat week13/reports/OVERALL_METRICS.md >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          cat week13/reports/WEEK1_METRICS.md >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          cat week13/reports/WEEK2_METRICS.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload experiment reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: week13-experiment-reports
+          path: |
+            week13/data/simulated_events.csv
+            week13/data/metrics_summary.json
+            week13/reports/WEEK1_METRICS.md
+            week13/reports/WEEK2_METRICS.md
+            week13/reports/OVERALL_METRICS.md
+          retention-days: 30

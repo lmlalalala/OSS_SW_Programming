@@ -1,0 +1,52 @@
+[
+  {
+    "timestamp": "2026-12-13T07:06:55.150700+00:00",
+    "experiment_id": "cta_design_v2",
+    "user_id": "U01",
+    "session_id": "abdc959e-582b-4a5a-a1b3-fca269f7fd73",
+    "variant": "A",
+    "feature_enabled": false,
+    "event": "impression",
+    "source": "local_demo"
+  },
+  {
+    "timestamp": "2026-12-13T07:07:16.750615+00:00",
+    "experiment_id": "cta_design_v2",
+    "user_id": "U05",
+    "session_id": "3729379f-ebca-48ca-88fd-3237133c5040",
+    "variant": "B",
+    "feature_enabled": true,
+    "event": "impression",
+    "source": "local_demo"
+  },
+  {
+    "timestamp": "2026-12-13T07:07:24.107916+00:00",
+    "experiment_id": "cta_design_v2",
+    "user_id": "U05",
+    "session_id": "3729379f-ebca-48ca-88fd-3237133c5040",
+    "variant": "B",
+    "feature_enabled": true,
+    "event": "click",
+    "source": "local_demo"
+  },
+  {
+    "timestamp": "2026-12-13T07:07:24.134169+00:00",
+    "experiment_id": "cta_design_v2",
+    "user_id": "U05",
+    "session_id": "3729379f-ebca-48ca-88fd-3237133c5040",
+    "variant": "B",
+    "feature_enabled": true,
+    "event": "task_success",
+    "source": "local_demo"
+  },
+  {
+    "timestamp": "2026-12-13T07:09:53.837614+00:00",
+    "experiment_id": "cta_design_v2",
+    "user_id": "U01",
+    "session_id": "c1ece815-06d9-4f71-ba67-fb5ba3a88494",
+    "variant": "A",
+    "feature_enabled": false,
+    "event": "impression",
+    "source": "local_demo"
+  }
+]

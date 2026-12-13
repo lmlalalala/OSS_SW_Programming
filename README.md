@@ -19,6 +19,7 @@ OSS 기반 SW 프로그래밍 수업에서 수행한 주차별 과제를 정리�
 | 10주차 | 멀티 플랫폼 배포 자동화 | [WEEK10_MULTI_PLATFORM_DEPLOYMENT.md](WEEK10_MULTI_PLATFORM_DEPLOYMENT.md) |
 | 11주차 | Feature Flags 및 점진적 배포 | [WEEK11_FEATURE_FLAGS_AND_PROGRESSIVE_DELIVERY.md](WEEK11_FEATURE_FLAGS_AND_PROGRESSIVE_DELIVERY.md) |
 | 12주차 | Shift-Left 테스트 자동화 | [보고서 보기](WEEK12_SHIFT_LEFT_TESTING.md) |
+| 13주차 | Lean Startup 실험 운영 | [보고서 보기](WEEK13_LEAN_STARTUP_EXPERIMENT.md) |
 
 ## Repository
 

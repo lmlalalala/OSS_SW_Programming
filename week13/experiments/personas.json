@@ -1,0 +1,62 @@
+[
+  {
+    "user_id": "U01",
+    "variant": "A",
+    "persona": "디지털 입문자",
+    "behavior": "기능 사용 경험이 적으며 명확한 안내를 선호한다."
+  },
+  {
+    "user_id": "U02",
+    "variant": "A",
+    "persona": "대학생",
+    "behavior": "빠르게 기능을 탐색하며 직관적인 인터페이스를 선호한다."
+  },
+  {
+    "user_id": "U03",
+    "variant": "A",
+    "persona": "숙련된 개발자",
+    "behavior": "시각적 디자인보다 기능과 작업 효율을 중요하게 생각한다."
+  },
+  {
+    "user_id": "U04",
+    "variant": "A",
+    "persona": "고령 사용자",
+    "behavior": "작은 글씨를 읽기 어려워하며 명확한 버튼을 선호한다."
+  },
+  {
+    "user_id": "U05",
+    "variant": "B",
+    "persona": "저시력 사용자",
+    "behavior": "버튼의 색상 대비와 글자 크기를 중요하게 생각한다."
+  },
+  {
+    "user_id": "U06",
+    "variant": "A",
+    "persona": "모바일 중심 사용자",
+    "behavior": "터치 영역과 모바일 화면의 편의성을 중요하게 생각한다."
+  },
+  {
+    "user_id": "U07",
+    "variant": "B",
+    "persona": "신중한 사용자",
+    "behavior": "비용이나 회원가입 여부를 확인한 뒤 행동한다."
+  },
+  {
+    "user_id": "U08",
+    "variant": "B",
+    "persona": "업무 중심 사용자",
+    "behavior": "불필요한 절차를 피하고 빠르게 작업을 완료하려 한다."
+  },
+  {
+    "user_id": "U09",
+    "variant": "B",
+    "persona": "UI/UX 디자이너",
+    "behavior": "시각적 계층 구조와 인터페이스 일관성을 평가한다."
+  },
+  {
+    "user_id": "U10",
+    "variant": "B",
+    "persona": "신규 서비스 탐색 사용자",
+    "behavior": "새로운 기능에 호기심이 많으며 적극적으로 탐색한다."
+  }
+]

@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Week 13 - Lean Startup Experiment</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+
+        section {
+            background: white;
+            padding: 24px;
+            margin: 16px 0;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+        button {
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: default;
+        }
+
+        .variant-a {
+            background: #2563eb;
+            padding: 12px 24px;
+            font-size: 14px;
+        }
+
+        .variant-b {
+            background: #15803d;
+            padding: 16px 32px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        #description {
+            color: #555;
+        }
+
+        #event-result {
+            color: #166534;
+        }
+    </style>
+</head>
+<body>
+    <h1>OSS SW Programming - Week 13</h1>
+    <p>Lean Startup: Build - Measure - Learn</p>
+
+    <section>
+        <h2>Experiment Settings</h2>
+
+        <label for="user">Select User:</label>
+        <select id="user"></select>
+
+        <p id="variant"></p>
+        <p id="flag"></p>
+        <p id="session"></p>
+    </section>
+
+    <section>
+        <h2>Explore Our Demo</h2>
+
+        <p>Discover how the service works.</p>
+
+        <button id="experiment-button" disabled>
+            Try Feature
+        </button>
+
+        <p id="description" hidden>No signup required</p>
+        <p id="event-result" aria-live="polite"></p>
+
+        <div id="demo-result" hidden>
+            <h3>Demo Started!</h3>
+            <p>You have successfully accessed the demo.</p>
+        </div>
+    </section>
+
+    <script>
+        const user = document.getElementById("user");
+        const button = document.getElementById("experiment-button");
+
+        let activeSession = null;
+        let requestId = 0;
+
+        for (let i = 1; i <= 10; i++) {
+            const id = "U" + String(i).padStart(2, "0");
+            user.add(new Option(id, id));
+        }
+
+        async function trackEvent(event, session) {
+            const response = await fetch("/api/events", {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({
+                    user_id: session.userId,
+                    session_id: session.sessionId,
+                    event: event
+                })
+            });
+
+            if (!response.ok) {
+                throw new Error("Event tracking failed");
+            }
+        }
+
+        async function loadUser() {
+            const currentRequest = ++requestId;
+
+            activeSession = null;
+            button.disabled = true;
+
+            document.getElementById("demo-result").hidden = true;
+            document.getElementById("event-result").textContent = "";
+
+            const userId = user.value;
+
+            const response = await fetch(
+                "/api/experiment?user_id=" + userId
+            );
+
+            if (!response.ok) {
+                throw new Error("Experiment loading failed");
+            }
+
+            const data = await response.json();
+
+            if (currentRequest !== requestId) return;
+
+            const enabled = data.features.IMPROVED_CTA;
+
+            document.getElementById("variant").textContent =
+                "Assigned Variant: " + data.variant;
+
+            document.getElementById("flag").textContent =
+                "IMPROVED_CTA: " + (enabled ? "ON" : "OFF");
+
+            button.className =
+                enabled ? "variant-b" : "variant-a";
+
+            button.textContent =
+                enabled ? "Start Free Demo" : "Try Feature";
+
+            document.getElementById("description").hidden =
+                !enabled;
+
+            const session = {
+                userId: userId,
+                sessionId: crypto.randomUUID()
+            };
+
+            await trackEvent("impression", session);
+
+            if (currentRequest !== requestId) return;
+
+            activeSession = session;
+
+            document.getElementById("session").textContent =
+                "Session: " + session.sessionId;
+
+            document.getElementById("event-result").textContent =
+                "Impression recorded";
+
+            button.disabled = false;
+        }
+
+        user.addEventListener("change", () => {
+            loadUser().catch(showError);
+        });
+
+        button.addEventListener("click", async () => {
+            if (!activeSession) return;
+
+            const session = activeSession;
+            const currentRequest = requestId;
+            button.disabled = true;
+
+            try {
+                await trackEvent("click", session);
+
+                if (currentRequest !== requestId) return;
+
+                document.getElementById("demo-result").hidden = false;
+
+                await trackEvent("task_success", session);
+
+                if (currentRequest !== requestId) return;
+
+                document.getElementById("event-result").textContent =
+                    "Click and task success recorded";
+
+            } catch (error) {
+                if (currentRequest !== requestId) return;
+                showError(error);
+            }
+        });
+
+        function showError(error) {
+            document.getElementById("event-result").textContent =
+                error.message;
+        }
+
+        loadUser().catch(showError);
+    </script>
+</body>
+</html>
+EOFcat > week13/frontend/index.html <<'EOF'
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Week 13 - Lean Startup Experiment</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+
+        section {
+            background: white;
+            padding: 24px;
+            margin: 16px 0;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+        button {
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: default;
+        }
+
+        .variant-a {
+            background: #2563eb;
+            padding: 12px 24px;
+            font-size: 14px;
+        }
+
+        .variant-b {
+            background: #15803d;
+            padding: 16px 32px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        #description {
+            color: #555;
+        }
+
+        #event-result {
+            color: #166534;
+        }
+    </style>
+</head>
+<body>
+    <h1>OSS SW Programming - Week 13</h1>
+    <p>Lean Startup: Build - Measure - Learn</p>
+
+    <section>
+        <h2>Experiment Settings</h2>
+
+        <label for="user">Select User:</label>
+        <select id="user"></select>
+
+        <p id="variant"></p>
+        <p id="flag"></p>
+        <p id="session"></p>
+    </section>
+
+    <section>
+        <h2>Explore Our Demo</h2>
+
+        <p>Discover how the service works.</p>
+
+        <button id="experiment-button" disabled>
+            Try Feature
+        </button>
+
+        <p id="description" hidden>No signup required</p>
+        <p id="event-result" aria-live="polite"></p>
+
+        <div id="demo-result" hidden>
+            <h3>Demo Started!</h3>
+            <p>You have successfully accessed the demo.</p>
+        </div>
+    </section>
+
+    <script>
+        const user = document.getElementById("user");
+        const button = document.getElementById("experiment-button");
+
+        let activeSession = null;
+        let requestId = 0;
+
+        for (let i = 1; i <= 10; i++) {
+            const id = "U" + String(i).padStart(2, "0");
+            user.add(new Option(id, id));
+        }
+
+        async function trackEvent(event, session) {
+            const response = await fetch("/api/events", {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({
+                    user_id: session.userId,
+                    session_id: session.sessionId,
+                    event: event
+                })
+            });
+
+            if (!response.ok) {
+                throw new Error("Event tracking failed");
+            }
+        }
+
+        async function loadUser() {
+            const currentRequest = ++requestId;
+
+            activeSession = null;
+            button.disabled = true;
+
+            document.getElementById("demo-result").hidden = true;
+            document.getElementById("event-result").textContent = "";
+
+            const userId = user.value;
+
+            const response = await fetch(
+                "/api/experiment?user_id=" + userId
+            );
+
+            if (!response.ok) {
+                throw new Error("Experiment loading failed");
+            }
+
+            const data = await response.json();
+
+            if (currentRequest !== requestId) return;
+
+            const enabled = data.features.IMPROVED_CTA;
+
+            document.getElementById("variant").textContent =
+                "Assigned Variant: " + data.variant;
+
+            document.getElementById("flag").textContent =
+                "IMPROVED_CTA: " + (enabled ? "ON" : "OFF");
+
+            button.className =
+                enabled ? "variant-b" : "variant-a";
+
+            button.textContent =
+                enabled ? "Start Free Demo" : "Try Feature";
+
+            document.getElementById("description").hidden =
+                !enabled;
+
+            const session = {
+                userId: userId,
+                sessionId: crypto.randomUUID()
+            };
+
+            await trackEvent("impression", session);
+
+            if (currentRequest !== requestId) return;
+
+            activeSession = session;
+
+            document.getElementById("session").textContent =
+                "Session: " + session.sessionId;
+
+            document.getElementById("event-result").textContent =
+                "Impression recorded";
+
+            button.disabled = false;
+        }
+
+        user.addEventListener("change", () => {
+            loadUser().catch(showError);
+        });
+
+        button.addEventListener("click", async () => {
+            if (!activeSession) return;
+
+            const session = activeSession;
+            const currentRequest = requestId;
+            button.disabled = true;
+
+            try {
+                await trackEvent("click", session);
+
+                if (currentRequest !== requestId) return;
+
+                document.getElementById("demo-result").hidden = false;
+
+                await trackEvent("task_success", session);
+
+                if (currentRequest !== requestId) return;
+
+                document.getElementById("event-result").textContent =
+                    "Click and task success recorded";
+
+            } catch (error) {
+                if (currentRequest !== requestId) return;
+                showError(error);
+            }
+        });
+
+        function showError(error) {
+            document.getElementById("event-result").textContent =
+                error.message;
+        }
+
+        loadUser().catch(showError);
+    </script>
+</body>
+</html>
