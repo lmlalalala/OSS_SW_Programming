@@ -1,0 +1,92 @@
+{
+  "simulation_source": "synthetic_14day",
+  "feedback_source": "llm_persona_simulation",
+  "overall": {
+    "A": {
+      "impressions": 70,
+      "clicks": 43,
+      "successes": 40,
+      "errors": 3,
+      "ctr": 61.43,
+      "task_success_rate": 93.02,
+      "error_rate": 6.98
+    },
+    "B": {
+      "impressions": 70,
+      "clicks": 40,
+      "successes": 32,
+      "errors": 8,
+      "ctr": 57.14,
+      "task_success_rate": 80.0,
+      "error_rate": 20.0
+    }
+  },
+  "week1": {
+    "A": {
+      "impressions": 35,
+      "clicks": 20,
+      "successes": 19,
+      "errors": 1,
+      "ctr": 57.14,
+      "task_success_rate": 95.0,
+      "error_rate": 5.0
+    },
+    "B": {
+      "impressions": 35,
+      "clicks": 20,
+      "successes": 18,
+      "errors": 2,
+      "ctr": 57.14,
+      "task_success_rate": 90.0,
+      "error_rate": 10.0
+    }
+  },
+  "week2": {
+    "A": {
+      "impressions": 35,
+      "clicks": 23,
+      "successes": 21,
+      "errors": 2,
+      "ctr": 65.71,
+      "task_success_rate": 91.3,
+      "error_rate": 8.7
+    },
+    "B": {
+      "impressions": 35,
+      "clicks": 20,
+      "successes": 14,
+      "errors": 6,
+      "ctr": 57.14,
+      "task_success_rate": 70.0,
+      "error_rate": 30.0
+    }
+  },
+  "weekly_change": {
+    "A": {
+      "ctr": 8.57,
+      "task_success_rate": -3.7,
+      "error_rate": 3.7
+    },
+    "B": {
+      "ctr": 0.0,
+      "task_success_rate": -20.0,
+      "error_rate": 20.0
+    }
+  },
+  "llm_feedback": {
+    "A": {
+      "users": 5,
+      "click_intent_rate": 40.0,
+      "satisfaction": 2.6,
+      "clarity": 2.4,
+      "usability": 3.0
+    },
+    "B": {
+      "users": 5,
+      "click_intent_rate": 100.0,
+      "satisfaction": 3.2,
+      "clarity": 3.0,
+      "usability": 3.4
+    }
+  }
+}
